@@ -1,112 +1,156 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07130e">
-  <meta name="description" content="وب‌سایت رسمی دانلود اپلیکیشن SAMYAR STORE برای اندروید">
-  <title>SAMYAR STORE | وب‌سایت رسمی</title>
-  <style>
-    :root{color-scheme:dark;--bg:#06110c;--panel:#0c1d14;--panel2:#10271a;--green:#42ef9a;--mint:#b8f8d5;--text:#f3fff7;--muted:#a6bcae;--line:#214a32}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1c5b39 0,transparent 48%),linear-gradient(180deg,#07150e,#050d09 70%);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.85}
-    a{color:inherit;text-decoration:none}
-    .container{width:min(1100px,92%);margin:auto}
-    header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff10}
-    .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.5px}
-    .brand-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#75ffc0,#13a45c);color:#062012;font-size:25px;box-shadow:0 8px 28px #37ed9840}
-    .brand-name{font-size:17px}
-    .status{font-size:12px;color:var(--mint);border:1px solid #34744e;background:#10291b;padding:5px 13px;border-radius:30px}
-    .hero{padding:78px 0 55px;text-align:center}
-    .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 15px;border:1px solid #34744e;background:#102b1c;border-radius:30px;color:var(--mint);font-size:13px}
-    h1{font-size:clamp(39px,7vw, seventy);font-size:clamp(39px,7vw,72px);line-height:1.2;letter-spacing:-1.5px;margin:22px 0 14px}
-    h1 span{color:var(--green);text-shadow:0 0 35px #42ef9a35}
-    .intro{max-width:650px;margin:0 auto;color:var(--muted);font-size:16px}
-    .buttons{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin:30px 0 0}
-    .button{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 23px;border-radius:13px;font-weight:bold;transition:.2s}
-    .button:hover{transform:translateY(-3px)}
-    .download{background:var(--green);color:#04150b;box-shadow:0 12px 34px #42ef9a2e}
-    .outline{border:1px solid #386148;background:#0b1b12;color:#eafff1}
-    .showcase{max-width:760px;margin:52px auto 0;display:grid;grid-template-columns:1fr 1.2fr;gap:18px;text-align:right;align-items:stretch}
-    .app-card,.info-card{border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#11291b,#09150e);padding:24px;box-shadow:0 22px 70px #0005}
-    .app-card{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-    .app-logo{width:100px;height:100px;border-radius:29px;display:grid;place-items:center;background:linear-gradient(145deg,#79ffc0,#0b8749);color:#052012;font-size:56px;font-weight:900;box-shadow:0 15px 40px #2be88a30;margin-bottom:15px}
-    .app-card h2{font-size:20px;margin:0}.app-card p{font-size:12px;color:var(--muted);margin:2px 0 0}
-    .info-card h2{font-size:19px;margin:0 0 13px}
-    .specs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-    .spec{background:#07140c;border:1px solid #1c3c29;border-radius:12px;padding:10px 5px;text-align:center}
-    .spec small{display:block;color:var(--muted);font-size:10px}.spec b{font-size:13px}
-    .note{margin-top:16px;padding:12px 14px;border-right:3px solid var(--green);border-radius:9px;background:#0a1b11;color:#b6c9bc;font-size:12px}
-    .section{padding:52px 0 20px}
-    .section-title{text-align:center;font-size:27px;margin:0 0 23px}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-    .feature{border:1px solid var(--line);border-radius:17px;background:#0a1a11;padding:20px}
-    .feature .icon{font-size:23px}.feature h3{font-size:15px;color:var(--green);margin:7px 0 4px}.feature p{font-size:12px;color:var(--muted);margin:0}
-    .steps{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-    .step{border:1px solid #1d402b;background:#0b1a11;border-radius:14px;padding:15px;text-align:center;color:var(--muted);font-size:12px}
-    .number{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;margin:0 auto 8px;background:#153d26;color:var(--green);font-weight:bold}
-    footer{margin-top:55px;border-top:1px solid #ffffff12;padding:23px 0;text-align:center;color:#82998a;font-size:12px}
-    @media(max-width:700px){.hero{padding-top:54px}.showcase{grid-template-columns:1fr;margin-top:35px}.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.status{display:none}.info-card{padding:19px}}
-  </style>
-</head>
-<body>
-  <header class="container">
-    <a class="brand" href="#" aria-label="SAMYAR STORE">
-      <span class="brand-icon">S</span><span class="brand-name">SAMYAR STORE</span>
-    </a>
-    <span class="status">● وب‌سایت رسمی دانلود</span>
-  </header>
+\<!DOCTYPE html>
 
-  <main>
-    <section class="hero container">
-      <span class="pill">✦ فروشگاه رسمی اپلیکیشن سامیار</span>
-      <h1>دنیای تازه‌ای با<br><span>SAMYAR STORE</span></h1>
-      <p class="intro">نسخه اندرویدی SAMYAR STORE را از وب‌سایت رسمی دریافت کنید. ساده، سریع و مستقیم.</p>
-      <div class="buttons">
-        <a class="button download" href="SAMYAR_STORE_v1.0.0.apk" download>⬇ دانلود نسخه اندروید</a>
-        <a class="button outline" href="#version">مشاهده مشخصات نسخه</a>
-      </div>
+\<html lang="fa" dir="rtl"> \<head>   \<meta charset="UTF-8">   \<meta name="viewport" content="width=device-width, initial-scale=1">   \<meta name="theme-color" content="#07130e">   \<meta name="description" content="وب‌سایت رسمی دانلود اپلیکیشن SAMYAR STORE برای اندروید">   \<title>SAMYAR STORE | وب‌سایت رسمی\</title>
 
-      <div class="showcase" id="version">
-        <div class="app-card">
-          <div class="app-logo">S</div>
-          <h2>SAMYAR STORE</h2>
-          <p>Android Application · Version 1.0.0</p>
-        </div>
-        <div class="info-card">
-          <h2>اطلاعات فایل نصب</h2>
-          <div class="specs">
-            <div class="spec"><small>نسخه</small><b>1.0.0</b></div>
-            <div class="spec"><small>نوع فایل</small><b>APK</b></div>
-            <div class="spec"><small>حجم</small><b>۶.۴ MB</b></div>
-          </div>
-          <div class="note">این فایل برای دستگاه‌های اندرویدی است. پیش از نصب، مطمئن شوید فایل را از همین مخزن رسمی دریافت کرده‌اید و مجوزهای برنامه را بررسی کنید.</div>
-        </div>
-      </div>
-    </section>
+&#x20; \<style>     \:root {       color-scheme: dark;       --bg: #06110c;       --panel: #0c1d14;       --green: #42ef9a;       --mint: #b8f8d5;       --text: #f3fff7;       --muted: #a6bcae;       --line: #214a32;     }      \* { box-sizing: border-box; }      html { scroll-behavior: smooth; }      body {       margin: 0;       background: radial-gradient(ellipse at 50% -15%, #1c5b39 0, transparent 48%),                   linear-gradient(180deg, #07150e, #050d09 70%);       color: var(--text);       font-family: Tahoma, Arial, sans-serif;       line-height: 1.85;     }      a { color: inherit; text-decoration: none; }      .container {       width: min(1100px, 92%);       margin: auto;     }      header {       height: 82px;       display: flex;       align-items: center;       justify-content: space-between;       border-bottom: 1px solid #ffffff10;     }      .brand {       display: flex;       align-items: center;       gap: 12px;       font-weight: 900;     }      .brand-icon {       width: 42px;       height: 42px;       border-radius: 14px;       display: grid;       place-items: center;       background: linear-gradient(145deg, #75ffc0, #13a45c);       color: #062012;       font-size: 25px;     }      .brand-name { font-size: 17px; }      .status {       font-size: 12px;       color: var(--mint);       border: 1px solid #34744e;       background: #10291b;       padding: 5px 13px;       border-radius: 30px;     }      .hero {       padding: 78px 0 55px;       text-align: center;     }      .pill {       display: inline-flex;       padding: 6px 15px;       border: 1px solid #34744e;       background: #102b1c;       border-radius: 30px;       color: var(--mint);       font-size: 13px;     }      h1 {       font-size: clamp(39px, 7vw, 72px);       line-height: 1.2;       margin: 22px 0 14px;     }      h1 span {       color: var(--green);       text-shadow: 0 0 35px #42ef9a35;     }      .intro {       max-width: 650px;       margin: 0 auto;       color: var(--muted);       font-size: 16px;     }      .buttons {       display: flex;       justify-content: center;       gap: 13px;       flex-wrap: wrap;       margin: 30px 0 0;     }      .button {       display: inline-flex;       align-items: center;       justify-content: center;       gap: 9px;       padding: 13px 23px;       border-radius: 13px;       font-weight: bold;       transition: .2s;     }      .button\:hover { transform: translateY(-3px); }      .download {       background: var(--green);       color: #04150b;       box-shadow: 0 12px 34px #42ef9a2e;     }      .outline {       border: 1px solid #386148;       background: #0b1b12;       color: #eafff1;     }      .showcase {       max-width: 760px;       margin: 52px auto 0;       display: grid;       grid-template-columns: 1fr 1.2fr;       gap: 18px;       text-align: right;       align-items: stretch;     }      .app-card, .info-card {       border: 1px solid var(--line);       border-radius: 22px;       background: linear-gradient(145deg, #11291b, #09150e);       padding: 24px;     }      .app-card {       display: flex;       flex-direction: column;       align-items: center;       justify-content: center;       text-align: center;     }      .app-logo {       width: 100px;       height: 100px;       border-radius: 29px;       display: grid;       place-items: center;       background: linear-gradient(145deg, #79ffc0, #0b8749);       color: #052012;       font-size: 56px;       font-weight: 900;       margin-bottom: 15px;     }      .app-card h2 { font-size: 20px; margin: 0; }      .app-card p {       font-size: 12px;       color: var(--muted);       margin: 2px 0 0;     }      .info-card h2 {       font-size: 19px;       margin: 0 0 13px;     }      .specs {       display: grid;       grid-template-columns: repeat(3, 1fr);       gap: 9px;     }      .spec {       background: #07140c;       border: 1px solid #1c3c29;       border-radius: 12px;       padding: 10px 5px;       text-align: center;     }      .spec small {       display: block;       color: var(--muted);       font-size: 10px;     }      .spec b { font-size: 13px; }      .note {       margin-top: 16px;       padding: 12px 14px;       border-right: 3px solid var(--green);       border-radius: 9px;       background: #0a1b11;       color: #b6c9bc;       font-size: 12px;     }      .section { padding: 52px 0 20px; }      .section-title {       text-align: center;       font-size: 27px;       margin: 0 0 23px;     }      .grid {       display: grid;       grid-template-columns: repeat(3, 1fr);       gap: 15px;     }      .feature {       border: 1px solid var(--line);       border-radius: 17px;       background: #0a1a11;       padding: 20px;     }      .feature .icon { font-size: 23px; }      .feature h3 {       font-size: 15px;       color: var(--green);       margin: 7px 0 4px;     }      .feature p {       font-size: 12px;       color: var(--muted);       margin: 0;     }      .steps {       max-width: 760px;       margin: auto;       display: grid;       grid-template-columns: repeat(3, 1fr);       gap: 12px;     }      .step {       border: 1px solid #1d402b;       background: #0b1a11;       border-radius: 14px;       padding: 15px;       text-align: center;       color: var(--muted);       font-size: 12px;     }      .number {       width: 29px;       height: 29px;       border-radius: 50%;       display: grid;       place-items: center;       margin: 0 auto 8px;       background: #153d26;       color: var(--green);       font-weight: bold;     }      footer {       margin-top: 55px;       border-top: 1px solid #ffffff12;       padding: 23px 0;       text-align: center;       color: #82998a;       font-size: 12px;     }      @media(max-width:700px) {       .hero { padding-top: 54px; }       .showcase, .grid, .steps { grid-template-columns: 1fr; }       .showcase { margin-top: 35px; }       .status { display: none; }       .info-card { padding: 19px; }     }   \</style>
 
-    <section class="section container">
-      <h2 class="section-title">دانلود آسان، در چند قدم</h2>
-      <div class="steps">
-        <div class="step"><span class="number">۱</span>روی دکمه دانلود بزنید.</div>
-        <div class="step"><span class="number">۲</span>منتظر بمانید فایل APK دریافت شود.</div>
-        <div class="step"><span class="number">۳</span>فایل را در دستگاه اندرویدی باز و مراحل نصب را دنبال کنید.</div>
-      </div>
-    </section>
+\</head>
 
-    <section class="section container">
-      <h2 class="section-title">SAMYAR STORE</h2>
-      <div class="grid">
-        <article class="feature"><span class="icon">⚡</span><h3>دریافت مستقیم</h3><p>دسترسی به فایل نصب از همین صفحه، بدون نیاز به جست‌وجوی جداگانه.</p></article>
-        <article class="feature"><span class="icon">📱</span><h3>نسخه اندروید</h3><p>فایل ارائه‌شده با فرمت APK برای نصب روی دستگاه‌های اندرویدی است.</p></article>
-        <article class="feature"><span class="icon">🛡️</span><h3>انتشار شفاف</h3><p>شماره نسخه و نوع فایل پیش از دانلود در صفحه نمایش داده می‌شود.</p></article>
-      </div>
-    </section>
-  </main>
+\<body>
 
-  <footer>
-    <div class="container">ساخته‌شده توسط سامیار ذاکری · © 2026 SAMYAR STORE</div>
-  </footer>
-</body>
-</html>
+\<header class="container">
+&#x20; \<a class="brand" href="#" aria-label="SAMYAR STORE">
+&#x20;   \<span class="brand-icon">S\</span>
+&#x20;   \<span class="brand-name">SAMYAR STORE\</span>
+&#x20; \</a>
+&#x20; \<span class="status">● وب‌سایت رسمی دانلود\</span>
+\</header>
+
+\<main>
+
+\<section class="hero container">
+
+\<span class="pill">✦ فروشگاه رسمی اپلیکیشن سامیار\</span>
+
+&#x20; \<h1>
+&#x20;   دنیای تازه‌ای با\<br>
+&#x20;   \<span>SAMYAR STORE\</span>
+&#x20; \</h1>
+
+&#x20; \<p class="intro">
+&#x20;   نسخه اندرویدی SAMYAR STORE را از وب‌سایت رسمی دریافت کنید.
+&#x20;   ساده، سریع و مستقیم.
+&#x20; \</p>
+
+&#x20; \<div class="buttons">
+
+```
+<!-- لینک مستقیم فایل APK -->
+<a
+  class="button download"
+  href="./SAMYAR_STORE_v1.0.0_1798524510820.apk"
+  download
+>
+  ⬇ دانلود نسخه اندروید
+</a>
+
+<a class="button outline" href="#version">
+  مشاهده مشخصات نسخه
+</a>
+```
+
+&#x20; \</div>
+
+&#x20; \<div class="showcase" id="version">
+
+```
+<div class="app-card">
+  <div class="app-logo">S</div>
+  <h2>SAMYAR STORE</h2>
+  <p>Android Application · Version 1.0.0</p>
+</div>
+
+<div class="info-card">
+  <h2>اطلاعات فایل نصب</h2>
+
+  <div class="specs">
+    <div class="spec">
+      <small>نسخه</small>
+      <b>1.0.0</b>
+    </div>
+
+    <div class="spec">
+      <small>نوع فایل</small>
+      <b>APK</b>
+    </div>
+
+    <div class="spec">
+      <small>حجم</small>
+      <b>APK</b>
+    </div>
+  </div>
+
+  <div class="note">
+    این فایل برای دستگاه‌های اندرویدی است.
+    پیش از نصب، مطمئن شوید فایل را از همین مخزن رسمی دریافت کرده‌اید.
+  </div>
+
+</div>
+```
+
+&#x20; \</div>
+
+\</section>
+
+\<section class="section container">
+
+&#x20; \<h2 class="section-title">دانلود آسان، در چند قدم\</h2>
+
+&#x20; \<div class="steps">
+
+```
+<div class="step">
+  <span class="number">۱</span>
+  روی دکمه دانلود بزنید.
+</div>
+
+<div class="step">
+  <span class="number">۲</span>
+  منتظر بمانید فایل APK دریافت شود.
+</div>
+
+<div class="step">
+  <span class="number">۳</span>
+  فایل را در دستگاه اندرویدی باز کنید.
+</div>
+```
+
+&#x20; \</div>
+
+\</section>
+
+\<section class="section container">
+
+&#x20; \<h2 class="section-title">SAMYAR STORE\</h2>
+
+&#x20; \<div class="grid">
+
+```
+<article class="feature">
+  <span class="icon">⚡</span>
+  <h3>دریافت مستقیم</h3>
+  <p>دسترسی به فایل نصب از همین صفحه.</p>
+</article>
+
+<article class="feature">
+  <span class="icon">📱</span>
+  <h3>نسخه اندروید</h3>
+  <p>فایل ارائه‌شده با فرمت APK برای نصب روی دستگاه‌های اندرویدی است.</p>
+</article>
+
+<article class="feature">
+  <span class="icon">🛡️</span>
+  <h3>انتشار شفاف</h3>
+  <p>شماره نسخه و نوع فایل پیش از دانلود نمایش داده می‌شود.</p>
+</article>
+```
+
+&#x20; \</div>
+
+\</section>
+
+\</main>
+
+\<footer>   \<div class="container">     ساخته‌شده توسط سامیار ذاکری · © 2026 SAMYAR STORE   \</div> \</footer>
+
+\</body> \</html>
